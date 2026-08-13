@@ -15,6 +15,10 @@ const applicationSchema = new mongoose.Schema({
         type:String,
         enum:['pending', 'accepted', 'rejected'],
         default:'pending'
+    },
+    coverNote:{
+        type:String,
+        default:""
     }
 },{timestamps:true});
 export const Application  = mongoose.model("Application", applicationSchema);

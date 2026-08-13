@@ -47,6 +47,14 @@ const jobSchema = new mongoose.Schema({
             type: mongoose.Schema.Types.ObjectId,
             ref: 'Application',
         }
-    ]
+    ],
+    isFeatured: {
+        type: Boolean,
+        default: false
+    },
+    views: {
+        type: Number,
+        default: 0
+    }
 },{timestamps:true});
 export const Job = mongoose.model("Job", jobSchema);
