@@ -36,8 +36,21 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
-const PORT = process.env.PORT || 3000;
+// ensure DB is connected for serverless invocations (Vercel)
+app.use(async (req, res, next) => {
+    await connectDB();
+    next();
+});
 
+const PORT = process.env.PORT || 8000;
+
+// Health check endpoint
+app.get("/", (req, res) => {
+    return res.status(200).json({
+        message: "Hirivo Backend API is running successfully.",
+        success: true
+    });
+});
 
 // api's
 app.use("/api/v1/user", userRoute);
@@ -45,9 +58,11 @@ app.use("/api/v1/company", companyRoute);
 app.use("/api/v1/job", jobRoute);
 app.use("/api/v1/application", applicationRoute);
 
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        connectDB();
+        console.log(`Server running at port ${PORT}`);
+    });
+}
 
-
-app.listen(PORT,()=>{
-    connectDB();
-    console.log(`Server running at port ${PORT}`);
-})
+export default app;
